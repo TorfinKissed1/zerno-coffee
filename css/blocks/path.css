@@ -1,0 +1,368 @@
+/* ============================================================
+   path.css — «Путь зерна» horizontal scroll-snap journey block.
+   Block: .path
+   Surface: s-cream2 (set in HTML)
+   Station tones shift green → espresso via --tone CSS variable.
+   No box-shadows. Hairline borders (--line). Soft 4px radius.
+   Wide / image-led. Clean 390px reflow.
+   ============================================================ */
+
+/* ---- Section head ---- */
+.path__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto auto;
+  gap: .5rem clamp(2rem, 5vw, 4rem);
+  align-items: end;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.path__eyebrow {
+  grid-column: 1;
+  grid-row: 1;
+  color: var(--green);
+}
+
+.path__title {
+  grid-column: 1;
+  grid-row: 2;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: var(--fs-h2);
+  letter-spacing: -.01em;
+  line-height: 1.04;
+  color: var(--espresso);
+}
+
+.path__intro {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  font-size: var(--fs-small);
+  color: var(--espresso-soft);
+  max-width: 44ch;
+}
+
+/* ---- Viewport: full-width bleed track container ---- */
+.path__viewport {
+  width: 100%;
+  overflow: hidden;              /* clip outer so page never overflows */
+  /* no padding-inline — track bleeds to edges */
+}
+
+/* ---- Scroll track ---- */
+.path__track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: clamp(.75rem, 2vw, 1.25rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--pad-x);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  padding-inline: var(--pad-x);
+  padding-block: .5rem;          /* breathing room so hairlines aren't clipped */
+  outline: none;                 /* handled by focus-visible below */
+  /* hide scrollbar — visual handled by dots/buttons */
+  scrollbar-width: none;
+}
+.path__track::-webkit-scrollbar { display: none; }
+
+.path__track:focus-visible {
+  box-shadow: 0 0 0 2px var(--copper);
+  border-radius: var(--radius);
+}
+
+/* ---- Panel ---- */
+.path__panel {
+  flex: 0 0 clamp(260px, 38vw, 480px);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  /* фоны шагают: green-tinged cream → espresso-tinged cream via --tone */
+  background: color-mix(in srgb, var(--tone, var(--green)) 8%, var(--cream));
+  display: grid;
+  grid-template-rows: auto 1fr;
+  /* station tone bleeds from --tone var set inline */
+  position: relative;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+/* Accent top-edge bar using the station tone */
+.path__panel::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: var(--tone, var(--green));
+  border-radius: var(--radius) var(--radius) 0 0;
+  grid-column: 1;
+  grid-row: 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+}
+
+/* ---- Panel photo ---- */
+.path__media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0;               /* panel clips via overflow:hidden */
+  overflow: hidden;
+  background: var(--cream-2);
+  margin: 0;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 0;
+}
+
+.path__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .55s var(--ease);
+}
+
+.path__panel:hover .path__media img {
+  transform: scale(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+  .path__panel:hover .path__media img { transform: none; }
+}
+
+/* ---- Panel body ---- */
+.path__body {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  border-top: 1px solid var(--line);
+  /* same tonal tint as the panel so the warm progression reads through the body */
+  background: color-mix(in srgb, var(--tone, var(--green)) 8%, var(--cream));
+}
+
+.path__step {
+  color: var(--tone, var(--green));
+  font-size: var(--fs-label);
+  letter-spacing: var(--label-spacing);
+  line-height: 1.2;
+}
+
+.path__name {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: var(--fs-h3);
+  color: var(--espresso);
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  margin-top: .15rem;
+}
+
+.path__caption {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  color: var(--espresso-soft);
+  line-height: 1.55;
+  margin-top: .25rem;
+  max-width: 32ch;
+}
+
+/* ---- Controls row ---- */
+.path__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+
+/* ---- Dots ---- */
+.path__dots {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: nowrap;
+}
+
+.path__dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+  border: 1px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.path__dot.is-active {
+  background: var(--copper);
+  transform: scale(1.35);
+  border-color: transparent;
+}
+
+.path__dot:hover:not(.is-active) {
+  background: var(--espresso-soft);
+}
+
+.path__dot:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
+}
+
+/* ---- Nav buttons ---- */
+.path__nav {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-shrink: 0;
+}
+
+.path__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--espresso);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.path__btn:hover:not(:disabled) {
+  background: var(--espresso);
+  color: var(--on-dark);
+  border-color: var(--espresso);
+  transform: translateY(-1px);
+}
+
+.path__btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.path__btn:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.path__btn:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   RESPONSIVE — 390px / mobile reflow
+   .path__panel must stack at 390px: single column, full width.
+   ============================================================ */
+
+@media (max-width: 640px) {
+  /* Section head stacks into single column */
+  .path__head {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+  }
+
+  .path__eyebrow {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .path__title {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .path__intro {
+    grid-column: 1;
+    grid-row: 3;
+    max-width: none;
+  }
+
+  /* Panels: full track width minus gutters */
+  .path__panel {
+    flex: 0 0 calc(100vw - (var(--pad-x) * 2));
+    min-width: 0;
+  }
+
+  /* Track uses consistent pad-x gutters so panels don't touch edges */
+  .path__track {
+    scroll-padding-inline: var(--pad-x);
+    gap: .75rem;
+    /* Ensure the last panel doesn't sit against the edge */
+    padding-inline-end: var(--pad-x);
+  }
+
+  /* Controls: dots left, nav right — still one row */
+  .path__controls {
+    gap: 1rem;
+  }
+
+  .path__btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Ultra-narrow: ensure panel sits snugly */
+  .path__panel {
+    flex: 0 0 calc(100vw - (var(--pad-x) * 2));
+  }
+
+  .path__caption {
+    max-width: none;
+  }
+}
+
+/* ============================================================
+   WIDE LAYOUTS — give the panels more presence on large screens
+   ============================================================ */
+
+@media (min-width: 1024px) {
+  .path__panel {
+    flex: 0 0 clamp(360px, 30vw, 460px);
+  }
+
+  /* On large screens, show a peek of the next card for affordance */
+  .path__track {
+    scroll-padding-inline: var(--pad-x);
+  }
+}
+
+@media (min-width: 1280px) {
+  .path__panel {
+    flex: 0 0 420px;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .path__track {
+    scroll-behavior: auto;
+  }
+  .path__dot {
+    transition: none;
+  }
+  .path__btn {
+    transition: none;
+  }
+}

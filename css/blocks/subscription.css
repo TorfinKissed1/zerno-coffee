@@ -1,0 +1,185 @@
+/* ============================================================
+   subscription.css — «Кофе по подписке» dark-band block
+   Surface: .s-espresso (--espresso bg, --on-dark text)
+   BEM: .subscription / .plan
+   Reveal: ONLY .is-revealed — never custom opacity gating here.
+   ============================================================ */
+
+/* ---- Section wrapper ---- */
+.subscription {
+  /* s-espresso supplies background + color; .section supplies padding-block */
+  border-top: 1px solid var(--line-on-dark);
+  border-bottom: 1px solid var(--line-on-dark);
+}
+
+/* ---- Inner container layout ---- */
+.subscription__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--block-gap);
+}
+
+/* ---- Head ---- */
+.subscription__eyebrow {
+  color: var(--copper-on-dark); /* copper accent over espresso band — AA */
+  margin-bottom: .75rem;
+}
+
+.subscription__title {
+  /* h2 base rules handle font/size; margin below only */
+  margin-bottom: clamp(.85rem, 2vw, 1.25rem);
+  color: var(--on-dark);
+}
+
+.subscription__text {
+  font-size: var(--fs-lead);
+  color: var(--on-dark);
+  opacity: .82;
+  max-width: 52ch;
+  line-height: 1.55;
+}
+
+/* ---- Plans grid — editorial asymmetry, not three clones ----
+   Featured plan is a wide hero row across the top; the two
+   smaller plans share the row beneath it. */
+.subscription__plans {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  align-items: stretch;
+}
+
+/* ---- Plan card ---- */
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(.6rem, 1.2vw, .85rem);
+  padding: clamp(1.5rem, 3vw, 2rem) clamp(1.25rem, 2.5vw, 1.75rem);
+  border-radius: var(--radius);
+  border: 1px solid var(--line-on-dark);
+  background: var(--espresso-soft);
+  min-width: 0; /* prevent overflow on flex/grid children */
+}
+
+/* Featured / highlighted plan — wide hero row, horizontal split */
+.plan--feature {
+  grid-column: 1 / -1;
+  border-color: var(--copper-on-dark); /* visible accent border on dark card (≥3:1) */
+  background: #3e2618; /* warmer tonal lift — no shadow */
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.75rem, 3.5vw, 2.5rem) clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.plan--feature .plan__lede {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(.5rem, 1vw, .75rem);
+  flex: 1;
+  min-width: 0;
+}
+
+.plan--feature .plan__offer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(.6rem, 1.2vw, .9rem);
+  flex-shrink: 0;
+  width: clamp(11rem, 22vw, 15rem);
+}
+
+/* In the hero row the price doesn't need auto-margin — offer block handles layout */
+.plan--feature .plan__price { margin-top: 0; }
+.plan--feature .plan__cta { margin-top: 0; }
+.plan--feature .plan__desc { flex: 0 0 auto; max-width: 46ch; }
+
+/* ---- Plan tag ---- */
+.plan__tag {
+  /* .label (from base) handles font/size/case/tracking */
+  color: var(--copper-on-dark); /* copper accent over dark card — AA */
+}
+
+/* ---- Plan name (h3) ---- */
+.plan__name {
+  /* h3 base: Fraunces 500 fluid */
+  color: var(--on-dark);
+  line-height: 1.15;
+}
+
+/* ---- Plan description ---- */
+.plan__desc {
+  color: var(--on-dark);
+  opacity: .75;
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  flex: 1; /* push price + CTA to bottom */
+}
+
+/* ---- Plan price ---- */
+.plan__price {
+  font-family: var(--font-head);
+  font-size: clamp(1.5rem, 3.5vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--copper-on-dark); /* copper accent over dark card — AA */
+  line-height: 1.1;
+  margin-top: auto;
+}
+
+/* ---- Plan CTA ---- */
+.plan__cta {
+  margin-top: clamp(.5rem, 1vw, .75rem);
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+/* btn--copper colours are defined in base.css; no override needed */
+
+/* ============================================================
+   RESPONSIVE — medium breakpoint
+   Featured hero row already spans full width; the two smaller
+   plans keep the 2-col row beneath. Just relax the offer width.
+   ============================================================ */
+@media (min-width: 701px) and (max-width: 900px) {
+  .plan--feature .plan__offer {
+    width: clamp(10rem, 26vw, 14rem);
+  }
+}
+
+/* ============================================================
+   MOBILE — 390px reflow
+   .subscription__plans has specificity (0,1,0); match it here.
+   The featured card un-splits into a vertical stack like the others
+   so all three read as one column with no horizontal overflow.
+   ============================================================ */
+@media (max-width: 700px) {
+  /* single-column stack */
+  .subscription__plans {
+    grid-template-columns: 1fr;
+  }
+
+  /* Featured: collapse the horizontal split back to a vertical card,
+     swap the accent border for a left stripe.
+     Specificity (0,2,0) — matches .subscription__plans .plan--feature. */
+  .subscription__plans .plan--feature {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(.6rem, 1.2vw, .85rem);
+    border-left: 3px solid var(--copper);
+  }
+
+  .plan--feature .plan__lede,
+  .plan--feature .plan__offer {
+    width: 100%;
+  }
+
+  .plan--feature .plan__price { margin-top: .25rem; }
+
+  /* Text can flow full-width on mobile */
+  .subscription__text {
+    max-width: 100%;
+  }
+}

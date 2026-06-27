@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Зерно — спешелти-кофе и обжарка</title>
+  <meta name="description" content="Зерно — спешелти-кофейня и собственная обжарка. Кофе как ритуал: от фермы до чашки. Сезонная обжарка, пролив, подписка.">
+  <meta name="theme-color" content="#2b1d16">
+
+  <!-- favicon: copper coffee bean (inline svg) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232b1d16'/%3E%3Cpath d='M16 5c5 0 9 4.9 9 11s-4 11-9 11-9-4.9-9-11S11 5 16 5z' fill='%23b5683c'/%3E%3Cpath d='M16 6c-2.4 2.6-2.4 17.4 0 20' stroke='%232b1d16' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Fraunces (display serif) + Hanken Grotesk (body), cyrillic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;700&display=swap&subset=cyrillic,latin" rel="stylesheet">
+
+  <!-- core -->
+  <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/base.css">
+
+  <!-- block styles (written by block builders) -->
+  <link rel="stylesheet" href="css/blocks/header.css">
+  <link rel="stylesheet" href="css/blocks/hero.css">
+  <link rel="stylesheet" href="css/blocks/intro.css">
+  <link rel="stylesheet" href="css/blocks/path.css">
+  <link rel="stylesheet" href="css/blocks/menu.css">
+  <link rel="stylesheet" href="css/blocks/subscription.css">
+  <link rel="stylesheet" href="css/blocks/team.css">
+  <link rel="stylesheet" href="css/blocks/find.css">
+  <link rel="stylesheet" href="css/blocks/footer.css">
+</head>
+<body class="grain">
+  <a class="skip-link" href="#main">К содержимому</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" data-header>
+    <div class="container header__inner">
+      <a class="header__brand" href="#main" aria-label="Зерно — на главную">
+        <span class="header__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <path d="M16 4c5.2 0 9.4 5.4 9.4 12S21.2 28 16 28 6.6 22.6 6.6 16 10.8 4 16 4z" fill="currentColor"/>
+            <path d="M16 5.5C13.2 8.5 13.2 23.5 16 26.5" stroke="var(--cream)" stroke-width="1.6" fill="none"/>
+          </svg>
+        </span>
+        <span class="header__word">Зерно</span>
+      </a>
+
+      <nav class="header__nav" aria-label="Основная навигация">
+        <ul class="header__menu" data-nav-menu>
+          <li><a href="#path">Путь зерна</a></li>
+          <li><a href="#menu">Меню</a></li>
+          <li><a href="#subscription">Подписка</a></li>
+          <li><a href="#team">Бариста</a></li>
+          <li><a href="#find">Где мы</a></li>
+        </ul>
+      </nav>
+
+      <a class="header__cta" href="#find">Забронировать</a>
+
+      <button class="header__burger" type="button"
+              aria-label="Открыть меню" aria-expanded="false" aria-controls="m-nav"
+              data-nav-toggle>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- mobile drawer -->
+    <div class="header__drawer" id="m-nav" data-nav-drawer hidden>
+      <ul class="header__drawer-menu">
+        <li><a href="#path" data-nav-link>Путь зерна</a></li>
+        <li><a href="#menu" data-nav-link>Меню</a></li>
+        <li><a href="#subscription" data-nav-link>Подписка</a></li>
+        <li><a href="#team" data-nav-link>Бариста</a></li>
+        <li><a href="#find" data-nav-link>Где мы</a></li>
+      </ul>
+      <a class="header__drawer-cta" href="#find" data-nav-link>Забронировать столик</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__media u-bleed">
+        <img src="img/hero.jpg" width="1600" height="1067"
+             alt="Пар поднимается над стеклянной чашкой кофе рядом с обжаренными зёрнами"
+             fetchpriority="high">
+        <span class="hero__scrim" aria-hidden="true"></span>
+      </div>
+
+      <div class="container hero__inner">
+        <p class="label hero__kicker">Спешелти-обжарка · Новосибирск</p>
+        <h1 class="hero__title" id="hero-title">Кофе как ритуал</h1>
+        <p class="hero__sub">От зелёного зерна до чашки на вашем столе — каждый этап мы делаем руками.</p>
+        <div class="hero__actions">
+          <a class="btn btn--copper" href="#find">Забронировать столик</a>
+          <a class="hero__link" href="#menu">Меню дня</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INTRO / ATMOSPHERE ============ -->
+    <section class="section s-cream intro" aria-labelledby="intro-title">
+      <div class="container intro__grid">
+        <div class="intro__lead">
+          <p class="label intro__eyebrow">Что такое Зерно</p>
+          <h2 class="intro__title" id="intro-title">Маленькая обжарка с характером.</h2>
+          <p class="intro__text">Мы обжариваем небольшими партиями и завариваем при вас. Без сиропов и спешки — только зерно, вода и точность.</p>
+        </div>
+
+        <figure class="intro__photo intro__photo--a u-img">
+          <img src="img/roastery.jpg" width="1600" height="1067" loading="lazy"
+               alt="Пар над обжарочной машиной, зёрна высыпаются из барабана">
+        </figure>
+        <figure class="intro__photo intro__photo--b u-img">
+          <img src="img/grind.jpg" width="1600" height="1067" loading="lazy"
+               alt="Свежемолотый кофе и зёрна, разложенные на столе">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ «ПУТЬ ЗЕРНА» — horizontal scroll-snap journey ============ -->
+    <section class="section s-cream2 path" id="path" aria-labelledby="path-title">
+      <div class="container path__head">
+        <p class="label path__eyebrow" data-reveal>Сигнатура</p>
+        <h2 class="path__title" id="path-title" data-reveal-head>Путь зерна</h2>
+        <p class="path__intro" data-reveal>Пять станций — от фермы до чашки. Листайте вбок.</p>
+      </div>
+
+      <!-- internally-scrolling track; the page itself stays 100% wide -->
+      <div class="path__viewport">
+        <ul class="path__track" data-path-track tabindex="0"
+            aria-label="Путь зерна: горизонтальная лента из пяти станций">
+
+          <li class="path__panel" data-path-panel style="--tone:var(--path-1)">
+            <figure class="path__media u-img">
+              <img src="img/beans-green.jpg" width="1600" height="1067" loading="lazy"
+                   alt="Зелёные кофейные зёрна — сырое зерно с фермы">
+            </figure>
+            <div class="path__body">
+              <span class="label path__step">Станция</span>
+              <h3 class="path__name">Ферма</h3>
+              <p class="path__caption">Зелёное зерно с конкретного хозяйства. Высота, сорт, год урожая.</p>
+            </div>
+          </li>
+
+          <li class="path__panel" data-path-panel style="--tone:var(--path-2)">
+            <figure class="path__media u-img">
+              <img src="img/roastery.jpg" width="1600" height="1067" loading="lazy"
+                   alt="Обжарка зёрен — пар над барабаном машины">
+            </figure>
+            <div class="path__body">
+              <span class="label path__step">Станция</span>
+              <h3 class="path__name">Обжарка</h3>
+              <p class="path__caption">Малые партии. Профиль под каждый лот — раскрываем сладость, держим кислотность.</p>
+            </div>
+          </li>
+
+          <li class="path__panel" data-path-panel style="--tone:var(--path-3)">
+            <figure class="path__media u-img">
+              <img src="img/grind.jpg" width="1600" height="1067" loading="lazy"
+                   alt="Помол кофе — свежемолотый порошок и зёрна">
+            </figure>
+            <div class="path__body">
+              <span class="label path__step">Станция</span>
+              <h3 class="path__name">Помол</h3>
+              <p class="path__caption">Мелем под метод и под заказ. Свежий помол — половина вкуса.</p>
+            </div>
+          </li>
+
+          <li class="path__panel" data-path-panel style="--tone:var(--path-4)">
+            <figure class="path__media u-img">
+              <img src="img/pour.jpg" width="1600" height="1067" loading="lazy"
+                   alt="Пролив кофе — приготовление напитка вручную">
+            </figure>
+            <div class="path__body">
+              <span class="label path__step">Станция</span>
+              <h3 class="path__name">Пролив</h3>
+              <p class="path__caption">Вода нужной температуры, точный вес, ровный темп. Завариваем при вас.</p>
+            </div>
+          </li>
+
+          <li class="path__panel" data-path-panel style="--tone:var(--path-5)">
+            <figure class="path__media u-img">
+              <img src="img/cup.jpg" width="1600" height="1067" loading="lazy"
+                   alt="Готовая чашка кофе с рисунком на молочной пене">
+            </figure>
+            <div class="path__body">
+              <span class="label path__step">Станция</span>
+              <h3 class="path__name">Чашка</h3>
+              <p class="path__caption">Тот самый момент. Ясный, чистый вкус — как и задумано на ферме.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="container path__controls">
+        <div class="path__dots" data-path-dots aria-hidden="true"></div>
+        <div class="path__nav">
+          <button class="path__btn" type="button" data-path-prev aria-label="Предыдущая станция">
+            <span aria-hidden="true">←</span>
+          </button>
+          <button class="path__btn" type="button" data-path-next aria-label="Следующая станция">
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MENU — seasonal roast list ============ -->
+    <section class="section s-cream menu" id="menu" aria-labelledby="menu-title">
+      <div class="container menu__head">
+        <p class="label menu__eyebrow">Сезонная обжарка</p>
+        <h2 class="menu__title" id="menu-title">Меню зерна</h2>
+        <p class="menu__intro">Шесть позиций сезона. Цена — за 250 г зерна.</p>
+      </div>
+
+      <ol class="menu__list">
+        <li class="menu__row">
+          <figure class="menu__thumb u-img">
+            <img src="img/beans-green.jpg" width="400" height="400" loading="lazy" alt="Зёрна Эфиопия Иргачеффе">
+          </figure>
+          <div class="menu__info">
+            <h3 class="menu__name">Эфиопия Иргачеффе</h3>
+            <p class="menu__notes">Жасмин, лимон, чёрный чай</p>
+            <ul class="menu__chips">
+              <li class="chip">Цветочный</li><li class="chip">Цитрус</li><li class="chip">Лёгкое тело</li>
+            </ul>
+          </div>
+          <span class="menu__price">820 ₽</span>
+        </li>
+
+        <li class="menu__row">
+          <figure class="menu__thumb u-img">
+            <img src="img/grind.jpg" width="400" height="400" loading="lazy" alt="Зёрна Колумбия Уила">
+          </figure>
+          <div class="menu__info">
+            <h3 class="menu__name">Колумбия Уила</h3>
+            <p class="menu__notes">Карамель, красное яблоко, орех</p>
+            <ul class="menu__chips">
+              <li class="chip">Сладкий</li><li class="chip">Сбалансир.</li><li class="chip">Эспрессо</li>
+            </ul>
+          </div>
+          <span class="menu__price">760 ₽</span>
+        </li>
+
+        <li class="menu__row">
+          <figure class="menu__thumb u-img">
+            <img src="img/cup.jpg" width="400" height="400" loading="lazy" alt="Зёрна Кения АА">
+          </figure>
+          <div class="menu__info">
+            <h3 class="menu__name">Кения АА</h3>
+            <p class="menu__notes">Чёрная смородина, томат, грейпфрут</p>
+            <ul class="menu__chips">
+              <li class="chip">Ягодный</li><li class="chip">Яркая кислотн.</li><li class="chip">Фильтр</li>
+            </ul>
+          </div>
+          <span class="menu__price">940 ₽</span>
+        </li>
+
+        <li class="menu__row">
+          <figure class="menu__thumb u-img">
+            <img src="img/pour.jpg" width="400" height="400" loading="lazy" alt="Зёрна Бразилия Серрадо">
+          </figure>
+          <div class="menu__info">
+            <h3 class="menu__name">Бразилия Серрадо</h3>
+            <p class="menu__notes">Какао, фундук, молочный шоколад</p>
+            <ul class="menu__chips">
+              <li class="chip">Шоколад</li><li class="chip">Плотное тело</li><li class="chip">Эспрессо</li>
+            </ul>
+          </div>
+          <span class="menu__price">690 ₽</span>
+        </li>
+
+        <li class="menu__row">
+          <figure class="menu__thumb u-img">
+            <img src="img/roastery.jpg" width="400" height="400" loading="lazy" alt="Зёрна Гватемала Антигуа">
+          </figure>
+          <div class="menu__info">
+            <h3 class="menu__name">Гватемала Антигуа</h3>
+            <p class="menu__notes">Тёмный шоколад, специи, апельсин</p>
+            <ul class="menu__chips">
+              <li class="chip">Пряный</li><li class="chip">Сбалансир.</li><li class="chip">Универсал</li>
+            </ul>
+          </div>
+          <span class="menu__price">810 ₽</span>
+        </li>
+
+        <li class="menu__row">
+          <figure class="menu__thumb u-img">
+            <img src="img/barista.jpg" width="400" height="400" loading="lazy" alt="Зёрна Декаф Колумбия">
+          </figure>
+          <div class="menu__info">
+            <h3 class="menu__name">Декаф Колумбия</h3>
+            <p class="menu__notes">Чернослив, тростниковый сахар, какао</p>
+            <ul class="menu__chips">
+              <li class="chip">Без кофеина</li><li class="chip">Мягкий</li><li class="chip">Вечерний</li>
+            </ul>
+          </div>
+          <span class="menu__price">880 ₽</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ SUBSCRIPTION — dark espresso band ============ -->
+    <section class="section s-espresso subscription" id="subscription" aria-labelledby="sub-title">
+      <div class="container subscription__inner">
+        <div class="subscription__head">
+          <p class="label subscription__eyebrow" data-reveal>Зерно домой</p>
+          <h2 class="subscription__title" id="sub-title" data-reveal-head>Кофе по подписке</h2>
+          <p class="subscription__text" data-reveal>Свежая обжарка приезжает к вам каждые две недели. Меняйте сорт, паузьте в любой момент.</p>
+        </div>
+
+        <ul class="subscription__plans">
+          <li class="plan plan--feature" data-reveal>
+            <div class="plan__lede">
+              <span class="label plan__tag">Дуэт · хит</span>
+              <h3 class="plan__name">500 г / 2 недели</h3>
+              <p class="plan__desc">Два сорта на выбор. Эспрессо и фильтр под настроение.</p>
+            </div>
+            <div class="plan__offer">
+              <p class="plan__price">от 1 240 ₽</p>
+              <a class="btn btn--copper plan__cta" href="#find">Оформить</a>
+            </div>
+          </li>
+          <li class="plan plan--solo" data-reveal>
+            <span class="label plan__tag">Соло</span>
+            <h3 class="plan__name">250 г / 2 недели</h3>
+            <p class="plan__desc">Одна пачка моносорта. Для одного увлечённого.</p>
+            <p class="plan__price">от 690 ₽</p>
+            <a class="btn btn--copper plan__cta" href="#find">Оформить</a>
+          </li>
+          <li class="plan plan--office" data-reveal>
+            <span class="label plan__tag">Офис</span>
+            <h3 class="plan__name">1 кг / неделя</h3>
+            <p class="plan__desc">Для команды. Помол и доставка по графику.</p>
+            <p class="plan__price">от 2 200 ₽</p>
+            <a class="btn btn--copper plan__cta" href="#find">Оформить</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ TEAM — baristas ============ -->
+    <section class="section s-cream2 team" id="team" aria-labelledby="team-title">
+      <div class="container team__head">
+        <p class="label team__eyebrow" data-reveal>За стойкой</p>
+        <h2 class="team__title" id="team-title" data-reveal-head>Наши бариста</h2>
+        <p class="team__intro" data-reveal>Те, кто заваривает ваш кофе.</p>
+      </div>
+
+      <ul class="team__grid">
+        <li class="team__card" data-reveal>
+          <figure class="team__photo u-img">
+            <img src="img/barista.jpg" width="800" height="1000" loading="lazy" alt="Портрет бариста Анны">
+          </figure>
+          <h3 class="team__name">Анна Орлова</h3>
+          <p class="label team__method">Пуровер · V60</p>
+        </li>
+        <li class="team__card" data-reveal>
+          <figure class="team__photo u-img">
+            <img src="img/pour.jpg" width="800" height="1000" loading="lazy" alt="Портрет бариста Михаила">
+          </figure>
+          <h3 class="team__name">Михаил Гусев</h3>
+          <p class="label team__method">Эспрессо · Машина</p>
+        </li>
+        <li class="team__card" data-reveal>
+          <figure class="team__photo u-img">
+            <img src="img/cafe.jpg" width="800" height="1000" loading="lazy" alt="Портрет бариста Леры">
+          </figure>
+          <h3 class="team__name">Лера Зайцева</h3>
+          <p class="label team__method">Кемекс · Батч</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ FIND US ============ -->
+    <section class="section s-cream find" id="find" aria-labelledby="find-title">
+      <div class="container find__grid">
+        <div class="find__info">
+          <p class="label find__eyebrow">Где мы</p>
+          <h2 class="find__title" id="find-title">Заходите на чашку</h2>
+
+          <dl class="find__list">
+            <div class="find__item">
+              <dt class="label">Адрес</dt>
+              <dd>Новосибирск, ул. Ленина, 12</dd>
+            </div>
+            <div class="find__item">
+              <dt class="label">Часы</dt>
+              <dd>Пн–Пт 8:00–22:00<br>Сб–Вс 9:00–23:00</dd>
+            </div>
+            <div class="find__item">
+              <dt class="label">Связь</dt>
+              <dd>+7 (383) 200-00-00<br>hello@zerno.coffee</dd>
+            </div>
+          </dl>
+
+          <a class="btn btn--copper find__cta" href="tel:+73832000000">Забронировать столик</a>
+        </div>
+
+        <div class="find__map u-img">
+          <iframe
+            title="Карта — Зерно на карте Новосибирска"
+            src="https://yandex.ru/map-widget/v1/?ll=82.920430%2C55.030199&z=15&text=Новосибирск%2C%20улица%20Ленина%2C%2012"
+            width="100%" height="100%" frameborder="0" loading="lazy"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer s-espresso">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__word">Зерно</span>
+        <p class="footer__tag">Спешелти-кофе и обжарка. Кофе как ритуал.</p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Навигация в подвале">
+        <div class="footer__col">
+          <p class="label footer__col-title">Кофейня</p>
+          <ul>
+            <li><a href="#path">Путь зерна</a></li>
+            <li><a href="#menu">Меню</a></li>
+            <li><a href="#subscription">Подписка</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="label footer__col-title">Контакты</p>
+          <ul>
+            <li><a href="#find">Где мы</a></li>
+            <li><a href="tel:+73832000000">+7 (383) 200-00-00</a></li>
+            <li><a href="mailto:hello@zerno.coffee">hello@zerno.coffee</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="label footer__col-title">Соцсети</p>
+          <ul>
+            <li><a href="#find">Telegram</a></li>
+            <li><a href="#find">VK</a></li>
+            <li><a href="#find">Instagram</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="container footer__bottom hairline-top">
+      <p class="footer__legal">© 2026 Зерно. Обжарено с заботой.</p>
+      <p class="footer__legal">Новосибирск</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

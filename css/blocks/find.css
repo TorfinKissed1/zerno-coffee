@@ -1,0 +1,146 @@
+/* ============================================================
+   find.css — «Где мы» block for Зерно
+   BEM: .find / .find__grid / .find__info / .find__eyebrow /
+        .find__title / .find__list / .find__item / .find__cta /
+        .find__map
+   Surface: .s-cream (set on section in HTML)
+   Reveal: data-reveal / data-reveal-head → .is-revealed (base.css contract only)
+   No shadows. Hairline borders via --line. Soft 4px radius.
+   ============================================================ */
+
+/* ---- Section container ---- */
+.find {
+  /* section padding-block comes from .section in base.css */
+}
+
+/* ---- Asymmetric two-column editorial grid ---- */
+.find__grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+/* ---- Left info column ---- */
+.find__info {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* eyebrow label — inherits .label from base.css */
+.find__eyebrow {
+  color: var(--copper);
+  /* no extra styles needed; .label handles font/case/spacing */
+}
+
+/* heading */
+.find__title {
+  /* font-family, weight, line-height from base h2 */
+  color: var(--espresso);
+  max-width: 16ch;
+}
+
+/* ---- Definition list ---- */
+.find__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+
+.find__item {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: .5rem 1rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.find__item dt {
+  /* inherits .label from markup */
+  color: var(--green);
+  padding-top: .1em; /* optical alignment with dd */
+}
+
+.find__item dd {
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--espresso);
+}
+
+/* CTA button — btn btn--copper set in HTML; just constrain width */
+.find__cta {
+  align-self: flex-start;
+}
+
+/* ---- Right map column ---- */
+.find__map {
+  /* u-img is set in HTML (border-radius + overflow) */
+  /* override min-height so the iframe has editorial presence */
+  min-height: clamp(300px, 45vw, 600px);
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--cream-2);
+}
+
+.find__map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: clamp(300px, 45vw, 600px);
+  border: 0;
+  border-radius: 0; /* parent clips */
+}
+
+/* ============================================================
+   TABLET — collapse to stacked single column at <= 900px
+   ============================================================ */
+@media (max-width: 900px) {
+  .find__grid {
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 5vw, 3rem);
+  }
+
+  .find__map {
+    min-height: clamp(260px, 55vw, 420px);
+    height: auto;
+  }
+
+  .find__map iframe {
+    min-height: clamp(260px, 55vw, 420px);
+  }
+}
+
+/* ============================================================
+   MOBILE — tight 390px reflow
+   ============================================================ */
+@media (max-width: 540px) {
+  .find__item {
+    /* collapse dt/dd to vertical stacking — avoids overflow at 390px */
+    grid-template-columns: 1fr;
+    gap: .2rem;
+    padding-block: 1rem;
+  }
+
+  .find__item dt {
+    padding-top: 0;
+  }
+
+  .find__title {
+    max-width: none;
+  }
+
+  .find__map {
+    min-height: 240px;
+    /* ensure the iframe never pushes wider than the container */
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .find__map iframe {
+    min-height: 240px;
+  }
+}

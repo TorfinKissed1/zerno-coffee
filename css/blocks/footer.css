@@ -1,0 +1,202 @@
+/* footer.css — block styles for «Зерно». Written by the footer block builder.
+   Reads class hooks from index.html. Tonal layering + 1px hairlines, no shadows. */
+
+/* ============================================================
+   FOOTER — dark espresso band with cream accent text,
+   wide asymmetric layout, reveals, tonal depth.
+   ============================================================ */
+
+.footer {
+  margin-top: var(--section-gap);
+  padding-top: var(--section-gap);
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--line-on-dark);
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+/* Brand column — left side, larger visual weight */
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.footer__word {
+  font-family: var(--font-head);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--on-dark);
+  letter-spacing: -.01em;
+}
+
+.footer__tag {
+  font-size: var(--fs-body);
+  color: var(--on-dark);
+  opacity: 0.8;
+  max-width: 32ch;
+  line-height: 1.5;
+}
+
+/* Navigation — three-column grid on wide, stacked on mobile */
+.footer__nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.footer__col-title {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+  color: var(--on-dark);
+  line-height: 1.2;
+}
+
+.footer__col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer__col a {
+  font-size: var(--fs-small);
+  color: var(--on-dark);
+  opacity: 0.85;
+  transition: opacity var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease);
+  line-height: 1.4;
+}
+
+.footer__col a:hover {
+  opacity: 1;
+  color: var(--copper-on-dark); /* copper accent over espresso band — AA */
+}
+
+.footer__col a:focus-visible {
+  outline: 2px solid var(--copper-on-dark); /* focus ring visible on dark band (≥3:1) */
+  outline-offset: 3px;
+}
+
+/* Bottom section — divider, legal text, location */
+.footer__bottom {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: center;
+  padding-top: clamp(2.5rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--line-on-dark);
+}
+
+.footer__legal {
+  font-size: var(--fs-small);
+  color: var(--on-dark);
+  opacity: 0.75;
+  line-height: 1.5;
+}
+
+.footer__legal:last-child {
+  text-align: right;
+}
+
+/* Reveal contract is defined ONCE globally in base.css ([data-reveal] /
+   .is-revealed). The footer must NOT re-declare opacity gating — doing so
+   creates a second source of truth and a latent blank-section trap. If footer
+   reveals are wanted, add data-reveal attributes in index.html and let base.css
+   handle the motion (and the global reduced-motion blanket). */
+
+/* ============================================================
+   MOBILE — stack footer vertically, collapse nav
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .footer__inner {
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 5vw, 3rem);
+    align-items: start;
+  }
+
+  .footer__nav {
+    grid-template-columns: 1fr;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .footer__bottom {
+    grid-template-columns: 1fr;
+    gap: clamp(1rem, 3vw, 1.5rem);
+    text-align: left;
+  }
+
+  .footer__legal:last-child {
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer {
+    padding-top: clamp(2.5rem, 5vw, 3.5rem);
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .footer__inner {
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .footer__word {
+    font-size: clamp(1.5rem, 3vw, 1.75rem);
+  }
+
+  .footer__nav {
+    grid-template-columns: 1fr;
+    gap: clamp(1.2rem, 3vw, 1.8rem);
+  }
+
+  .footer__col {
+    gap: 0.9rem;
+  }
+
+  .footer__col a {
+    font-size: .9rem;
+  }
+
+  .footer__bottom {
+    padding-top: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .footer__legal {
+    font-size: .85rem;
+  }
+}
+
+/* Reduced-motion handling for reveals lives in base.css (global blanket).
+   No footer-scoped duplicate — see the reveal-contract note above. */
+
+/* ============================================================
+   ACCESSIBILITY — AA contrast compliance
+   ============================================================ */
+
+.footer a[href]:focus-visible {
+  outline: 2px solid var(--copper-on-dark); /* focus ring visible on dark band (≥3:1) */
+  outline-offset: 2px;
+  border-radius: 1px;
+}
+
+.footer a:not([href]) {
+  pointer-events: none;
+  cursor: default;
+}

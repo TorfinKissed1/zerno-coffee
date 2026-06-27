@@ -1,0 +1,159 @@
+/* ============================================================
+   team.css — BEM block .team for «Зерно»
+   Surface: s-cream2 (--cream-2 bg). Wide, image-led, 3-card grid.
+   No shadows. Hairline borders. 4px radius. Warm palette.
+   Reveals: only .is-revealed toggled by JS — no custom opacity.
+   ============================================================ */
+
+/* ---- Section head ---- */
+.team__head {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.team__eyebrow {
+  color: var(--green);
+  margin-bottom: .75rem;
+}
+
+.team__title {
+  margin-bottom: clamp(.75rem, 1.5vw, 1.25rem);
+}
+
+.team__intro {
+  font-size: var(--fs-lead);
+  max-width: 44ch;
+  opacity: .75;
+}
+
+/* ---- Grid: 3-col, full container width ---- */
+.team__grid {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--pad-x);
+
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  align-items: start;
+}
+
+/* ---- Card ---- */
+.team__card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.team__card:hover {
+  border-color: rgba(43, 29, 22, .28);
+}
+
+/* Editorial asymmetry: push middle card down */
+.team__card:nth-child(2) {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+/* ---- Reveal stagger (JS only ever toggles .is-revealed) ---- */
+.team__card:nth-child(1) { --d: 0s;   }
+.team__card:nth-child(2) { --d: .12s; }
+.team__card:nth-child(3) { --d: .24s; }
+
+.team__card[data-reveal] {
+  transition-delay: var(--d, 0s);
+}
+
+/* ---- Photo ---- */
+.team__photo {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--cream);
+  flex-shrink: 0;
+  /* no border-radius here — card's own radius clips top corners */
+  border-radius: 0;
+}
+
+.team__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: saturate(.92) contrast(1.03);
+  transition:
+    transform .55s var(--ease-out),
+    filter    .55s var(--ease-out);
+}
+
+.team__card:hover .team__photo img {
+  transform: scale(1.035);
+  filter: saturate(1) contrast(1.04);
+}
+
+/* ---- Text area ---- */
+.team__name {
+  font-family: var(--font-head);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 600;
+  color: var(--espresso);
+  padding-inline: clamp(1rem, 2vw, 1.5rem);
+  padding-top: clamp(.875rem, 1.5vw, 1.25rem);
+}
+
+.team__method {
+  color: var(--green);
+  padding-inline: clamp(1rem, 2vw, 1.5rem);
+  padding-top: .4rem;
+  padding-bottom: clamp(1rem, 2vw, 1.5rem);
+  /* inherits .label: uppercase, 700, letter-spaced */
+}
+
+/* ---- Tablet 2-col ---- */
+@media (max-width: 900px) {
+  .team__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* reset asymmetric push on 2-col layout */
+  .team__card:nth-child(2) {
+    margin-top: 0;
+  }
+
+  /* third card spans full row as a feature strip */
+  .team__card:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .team__photo {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* ---- Mobile single-col stack ---- */
+/*
+   Specificity note (HARD-WON RULE):
+   The desktop .team__card:nth-child(2) rule has specificity (0,2,0).
+   The tablet :nth-child(2) override also has (0,2,0) — matches.
+   At mobile we must match or beat (0,2,0) for ALL three cards.
+   Using :nth-child() selectors gives (0,2,0) — equal, and later in
+   source order wins. Reset every override made above.
+*/
+@media (max-width: 600px) {
+  .team__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team__card:nth-child(1),
+  .team__card:nth-child(2),
+  .team__card:nth-child(3) {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .team__photo {
+    aspect-ratio: 3 / 2;
+  }
+}

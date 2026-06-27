@@ -1,0 +1,232 @@
+/* ============================================================
+   header.css — sticky brand bar for «Зерно»
+   Wide, image-led design system "Artisanal Origin".
+   Soft 4px radius, hairline borders (no shadows), warm palette.
+   Reveal hooks: toggles .is-revealed only (contract lives in base.css).
+   ============================================================ */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: color-mix(in srgb, var(--cream) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+/* slightly more opaque + firmer hairline once the page scrolls (JS sets it) */
+.header[data-scrolled] {
+  background: color-mix(in srgb, var(--cream) 96%, transparent);
+  border-bottom-color: rgba(43, 29, 22, .2);
+}
+
+/* graceful fallback if backdrop-filter unsupported — keep it readable */
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  .header,
+  .header[data-scrolled] { background: var(--cream); }
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  min-height: clamp(4rem, 7vw, 5.25rem);
+}
+
+/* ---- Brand ---- */
+.header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  flex: 0 0 auto;
+  color: var(--espresso);
+}
+
+.header__mark {
+  display: inline-flex;
+  color: var(--copper);
+}
+.header__mark svg { display: block; }
+
+.header__word {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2vw, 1.6rem);
+  letter-spacing: -.01em;
+  line-height: 1;
+}
+
+/* ---- Desktop nav ---- */
+.header__nav {
+  margin-left: auto;
+}
+
+.header__menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.6vw, 2.5rem);
+}
+
+.header__menu a {
+  position: relative;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: .8rem;
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+  color: var(--espresso);
+  padding-block: .4rem;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+/* copper underline grows from the left on hover/focus */
+.header__menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -.1rem;
+  width: 100%;
+  height: 2px;
+  background: var(--copper);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.header__menu a:hover { color: var(--copper-deep); }
+.header__menu a:hover::after,
+.header__menu a:focus-visible::after { transform: scaleX(1); }
+
+/* ---- Header CTA (desktop) ---- */
+.header__cta {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--copper);
+  color: var(--on-dark);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: .82rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: .8rem 1.4rem;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+.header__cta:hover { background: var(--copper-deep); transform: translateY(-1px); }
+.header__cta:active { transform: translateY(0); }
+
+/* ---- Burger (mobile only) ---- */
+.header__burger {
+  display: none;
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.header__burger:hover { border-color: var(--copper); }
+
+.header__burger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--espresso);
+  border-radius: 2px;
+  transition:
+    transform var(--dur-fast) var(--ease),
+    opacity var(--dur-fast) var(--ease);
+}
+
+/* animate burger → close (X) when drawer open */
+.header__burger[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.header__burger[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+.header__burger[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---- Mobile drawer ---- */
+.header__drawer {
+  display: none;
+  border-top: 1px solid var(--line);
+  background: var(--cream);
+  padding: clamp(1rem, 4vw, 1.75rem) var(--pad-x) clamp(1.5rem, 5vw, 2rem);
+}
+.header__drawer[hidden] { display: none; }
+
+.header__drawer-menu {
+  display: flex;
+  flex-direction: column;
+}
+.header__drawer-menu li + li {
+  border-top: 1px solid var(--line);
+}
+.header__drawer-menu a {
+  display: block;
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 1.4rem;
+  letter-spacing: -.01em;
+  color: var(--espresso);
+  padding-block: .85rem;
+  transition: color var(--dur-fast) var(--ease);
+}
+.header__drawer-menu a:hover,
+.header__drawer-menu a:focus-visible { color: var(--copper); }
+
+.header__drawer-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.25rem;
+  width: 100%;
+  background: var(--copper);
+  color: var(--on-dark);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: .85rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 1rem 1.4rem;
+  border-radius: var(--radius);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.header__drawer-cta:hover { background: var(--copper-deep); }
+
+/* ============================================================
+   Responsive — collapse to burger + drawer on narrow viewports
+   ============================================================ */
+@media (max-width: 860px) {
+  .header__nav,
+  .header__cta {
+    display: none;
+  }
+  .header__burger {
+    display: inline-flex;
+  }
+  /* drawer is a block when JS removes [hidden]; stays gone while hidden */
+  .header__drawer {
+    display: block;
+  }
+  .header__drawer[hidden] {
+    display: none;
+  }
+}

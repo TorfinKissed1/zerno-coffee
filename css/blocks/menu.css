@@ -1,0 +1,168 @@
+/* ============================================================
+   menu.css — block styles for «Зерно». Written by the menu block builder.
+   Seasonal roast list: bean thumb, tasting-note
+   text, copper price, green flavor chips. Wide / image-led / editorial.
+   Surface: .s-cream band. Tonal layering + 1px hairlines, NO shadows.
+   Reveal: toggles .is-revealed only (contract lives in base.css).
+   ============================================================ */
+
+/* ---- Head: asymmetric editorial intro ---- */
+.menu__head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: clamp(1rem, 3vw, 2.5rem) clamp(1.5rem, 5vw, 4rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.menu__eyebrow {
+  grid-column: 1 / -1;
+  color: var(--copper);
+  margin-bottom: .25rem;
+}
+
+.menu__title {
+  font-size: var(--fs-h2);
+  font-weight: 600;
+}
+
+.menu__intro {
+  font-size: var(--fs-lead);
+  max-width: 32ch;
+  color: var(--espresso-soft);
+  justify-self: start;
+}
+
+/* ---- List ---- */
+.menu__list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+  counter-reset: roast;          /* batch numbering 01–06 (real data) */
+}
+
+/* ---- Row: editorial line ---- */
+.menu__row {
+  display: grid;
+  grid-template-columns:
+    clamp(64px, 8vw, 104px)     /* thumb */
+    minmax(0, 1fr)              /* info */
+    auto;                       /* price */
+  align-items: center;
+  column-gap: clamp(1rem, 2.5vw, 2.25rem);
+  row-gap: .5rem;
+  padding-block: clamp(1.25rem, 2.6vw, 1.9rem);
+  border-bottom: 1px solid var(--line);
+  transition: background-color var(--dur-fast) var(--ease);
+  counter-increment: roast;      /* batch number 01–06 */
+}
+
+.menu__row:hover {
+  background-color: var(--cream-2);
+}
+
+/* small square bean photo */
+.menu__thumb {
+  width: clamp(64px, 8vw, 104px);
+  aspect-ratio: 1 / 1;
+  align-self: center;
+}
+
+/* info column */
+.menu__info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+
+/* decorative 01–06 numbering removed — client banned it as AI-slop */
+.menu__info::before {
+  content: none;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: var(--label-spacing);
+  color: var(--green);
+  line-height: 1.2;
+  order: -1;          /* sits above the name in the flex column */
+}
+
+.menu__name {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.menu__notes {
+  font-size: var(--fs-body);
+  color: var(--espresso-soft);
+  text-wrap: pretty;
+}
+
+.menu__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: .15rem;
+}
+
+/* copper price, right-aligned, tabular */
+.menu__price {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1.8vw, 1.6rem);
+  color: var(--copper);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+  align-self: center;
+  justify-self: end;
+}
+
+/* ============================================================
+   Responsive reflow
+   ============================================================ */
+
+/* tablet: drop thumb into its own slot, keep price right */
+@media (max-width: 720px) {
+  .menu__head {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .menu__intro { max-width: 46ch; }
+}
+
+/* phone (≤ 560px): thumb left rail, info + price flow right.
+   All selectors class-based — columns collapse cleanly with zero overflow. */
+@media (max-width: 560px) {
+  .menu__row {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: clamp(.75rem, 4vw, 1.1rem);
+    row-gap: .6rem;
+    align-items: start;
+    padding-block: 1.35rem;
+  }
+
+  /* thumb: left rail, spans two rows */
+  .menu__thumb {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: clamp(56px, 16vw, 72px);
+  }
+
+  /* info: top-right */
+  .menu__info {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  /* price: bottom-right, left-aligned under info */
+  .menu__price {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    text-align: left;
+    align-self: center;
+  }
+}
