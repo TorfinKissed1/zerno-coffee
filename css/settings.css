@@ -6,9 +6,9 @@
 
 :root {
   /* ---- Layout ---- */
-  --container: 1280px;
-  --pad-x: clamp(1.25rem, 5vw, 4rem);
-  --section-gap: clamp(4.5rem, 9vw, 7rem);
+  --container: 1360px;
+  --pad-x: clamp(1.25rem, 5vw, 4.5rem);
+  --section-gap: clamp(3.25rem, 6vw, 5rem);
   --block-gap: clamp(2rem, 4vw, 3.25rem);
 
   /* ---- Palette ---- */
@@ -32,9 +32,9 @@
   --path-5: #2b1d16;  /* Чашка — espresso */
 
   /* ---- Type ---- */
-  --font-head: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-label: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-head: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-label: 'Manrope', system-ui, sans-serif;
 
   /* Fluid type scale */
   --fs-display: clamp(2.75rem, 8vw, 6rem);

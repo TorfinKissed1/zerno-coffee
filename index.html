@@ -10,10 +10,10 @@
   <!-- favicon: copper coffee bean (inline svg) -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232b1d16'/%3E%3Cpath d='M16 5c5 0 9 4.9 9 11s-4 11-9 11-9-4.9-9-11S11 5 16 5z' fill='%23b5683c'/%3E%3Cpath d='M16 6c-2.4 2.6-2.4 17.4 0 20' stroke='%232b1d16' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
 
-  <!-- Google Fonts: Fraunces (display serif) + Hanken Grotesk (body), cyrillic -->
+  <!-- Google Fonts: Playfair Display (editorial display serif) + Manrope (body) — both full Cyrillic -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;700&display=swap&subset=cyrillic,latin" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- core -->
   <link rel="stylesheet" href="css/settings.css">
@@ -219,7 +219,7 @@
       <ol class="menu__list">
         <li class="menu__row">
           <figure class="menu__thumb u-img">
-            <img src="img/beans-green.jpg" width="400" height="400" loading="lazy" alt="Зёрна Эфиопия Иргачеффе">
+            <img src="img/beans-green.jpg" width="400" height="400" loading="lazy" alt="Зелёные зёрна Эфиопия Иргачеффе">
           </figure>
           <div class="menu__info">
             <h3 class="menu__name">Эфиопия Иргачеффе</h3>
@@ -233,7 +233,7 @@
 
         <li class="menu__row">
           <figure class="menu__thumb u-img">
-            <img src="img/grind.jpg" width="400" height="400" loading="lazy" alt="Зёрна Колумбия Уила">
+            <img src="img/bean-c.jpg" width="400" height="400" loading="lazy" alt="Обжаренные зёрна Колумбия Уила">
           </figure>
           <div class="menu__info">
             <h3 class="menu__name">Колумбия Уила</h3>
@@ -247,7 +247,7 @@
 
         <li class="menu__row">
           <figure class="menu__thumb u-img">
-            <img src="img/cup.jpg" width="400" height="400" loading="lazy" alt="Зёрна Кения АА">
+            <img src="img/bean-a.jpg" width="400" height="400" loading="lazy" alt="Тёмные обжаренные зёрна Кения АА">
           </figure>
           <div class="menu__info">
             <h3 class="menu__name">Кения АА</h3>
@@ -261,7 +261,7 @@
 
         <li class="menu__row">
           <figure class="menu__thumb u-img">
-            <img src="img/pour.jpg" width="400" height="400" loading="lazy" alt="Зёрна Бразилия Серрадо">
+            <img src="img/bean-f.jpg" width="400" height="400" loading="lazy" alt="Чашки кофе Бразилия Серрадо">
           </figure>
           <div class="menu__info">
             <h3 class="menu__name">Бразилия Серрадо</h3>
@@ -275,7 +275,7 @@
 
         <li class="menu__row">
           <figure class="menu__thumb u-img">
-            <img src="img/roastery.jpg" width="400" height="400" loading="lazy" alt="Зёрна Гватемала Антигуа">
+            <img src="img/bean-e.jpg" width="400" height="400" loading="lazy" alt="Обжарка зёрен Гватемала Антигуа">
           </figure>
           <div class="menu__info">
             <h3 class="menu__name">Гватемала Антигуа</h3>
@@ -289,7 +289,7 @@
 
         <li class="menu__row">
           <figure class="menu__thumb u-img">
-            <img src="img/barista.jpg" width="400" height="400" loading="lazy" alt="Зёрна Декаф Колумбия">
+            <img src="img/bean-b.jpg" width="400" height="400" loading="lazy" alt="Чашка и зёрна Декаф Колумбия">
           </figure>
           <div class="menu__info">
             <h3 class="menu__name">Декаф Колумбия</h3>
@@ -305,6 +305,11 @@
 
     <!-- ============ SUBSCRIPTION — dark espresso band ============ -->
     <section class="section s-espresso subscription" id="subscription" aria-labelledby="sub-title">
+      <div class="subscription__bg u-bleed" aria-hidden="true">
+        <img src="img/sub-bg.jpg" width="1600" height="900" loading="lazy" alt="">
+        <span class="subscription__scrim"></span>
+      </div>
+
       <div class="container subscription__inner">
         <div class="subscription__head">
           <p class="label subscription__eyebrow" data-reveal>Зерно домой</p>
@@ -353,21 +358,21 @@
       <ul class="team__grid">
         <li class="team__card" data-reveal>
           <figure class="team__photo u-img">
-            <img src="img/barista.jpg" width="800" height="1000" loading="lazy" alt="Портрет бариста Анны">
+            <img src="img/barista-anna.jpg" width="800" height="1000" loading="lazy" alt="Бариста Анна улыбается в кофейне">
           </figure>
           <h3 class="team__name">Анна Орлова</h3>
           <p class="label team__method">Пуровер · V60</p>
         </li>
         <li class="team__card" data-reveal>
           <figure class="team__photo u-img">
-            <img src="img/pour.jpg" width="800" height="1000" loading="lazy" alt="Портрет бариста Михаила">
+            <img src="img/barista-mikhail.jpg" width="800" height="1000" loading="lazy" alt="Бариста Михаил готовит эспрессо на кофемашине">
           </figure>
           <h3 class="team__name">Михаил Гусев</h3>
           <p class="label team__method">Эспрессо · Машина</p>
         </li>
         <li class="team__card" data-reveal>
           <figure class="team__photo u-img">
-            <img src="img/cafe.jpg" width="800" height="1000" loading="lazy" alt="Портрет бариста Леры">
+            <img src="img/barista-lera.jpg" width="800" height="1000" loading="lazy" alt="Бариста Лера в фартуке за стойкой кофейни">
           </figure>
           <h3 class="team__name">Лера Зайцева</h3>
           <p class="label team__method">Кемекс · Батч</p>
@@ -401,6 +406,12 @@
         </div>
 
         <div class="find__map u-img">
+          <!-- Static fallback: warm cafe photo + address, shown if the map iframe fails to paint -->
+          <div class="find__map-fallback" aria-hidden="true">
+            <img src="img/find-fallback.jpg" width="1200" height="1600" loading="lazy" alt="">
+            <span class="find__map-scrim"></span>
+            <span class="find__map-pin">Новосибирск, ул. Ленина, 12</span>
+          </div>
           <iframe
             title="Карта — Зерно на карте Новосибирска"
             src="https://yandex.ru/map-widget/v1/?ll=82.920430%2C55.030199&z=15&text=Новосибирск%2C%20улица%20Ленина%2C%2012"

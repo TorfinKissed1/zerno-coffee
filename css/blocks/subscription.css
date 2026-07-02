@@ -8,9 +8,39 @@
 /* ---- Section wrapper ---- */
 .subscription {
   /* s-espresso supplies background + color; .section supplies padding-block */
+  position: relative;
+  isolation: isolate;            /* own stacking context above page grain */
+  overflow: hidden;              /* clip the bleeding background photo */
   border-top: 1px solid var(--line-on-dark);
   border-bottom: 1px solid var(--line-on-dark);
 }
+
+/* ---- Atmospheric background photo (espresso pull) + scrim ---- */
+.subscription__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;                   /* behind the container content */
+}
+.subscription__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.subscription__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* keep text/cards fully legible — heavy tint toward espresso */
+  background:
+    linear-gradient(
+      to right,
+      rgba(43, 29, 22, .94) 0%,
+      rgba(43, 29, 22, .88) 45%,
+      rgba(43, 29, 22, .78) 100%
+    );
+}
+/* gradient here is a readability scrim, not a decorative palette gradient */
 
 /* ---- Inner container layout ---- */
 .subscription__inner {

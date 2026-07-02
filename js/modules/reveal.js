@@ -60,6 +60,14 @@ export function initReveal() {
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
+  // Anchor navigation (nav clicks / hash jumps) can land past sections without
+  // firing enough scroll events for the IO — sweep after the jump settles.
+  const deferredSweep = () => requestAnimationFrame(() => requestAnimationFrame(sweep));
+  window.addEventListener('hashchange', deferredSweep);
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest && e.target.closest('a[href^="#"]');
+    if (link) deferredSweep();
+  }, { passive: true });
   sweep();
   window.addEventListener('load', sweep, { once: true });
 }

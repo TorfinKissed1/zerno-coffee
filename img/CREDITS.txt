@@ -2,20 +2,39 @@
 Curated Stock Photography Credits
 ========================================
 
-FILE                DESCRIPTION                                      SOURCE                          PHOTOGRAPHER         
-------------------------------------------------------------------------------------------------
-hero.jpg            Steaming coffee in glass cup with roasted beans   Pexels #8555658                Pranjall Kumar        
-beans-green.jpg     Coffee bean lot/green beans                       Unsplash TD4DBagg2wE           Mike Kenneally        
-roastery.jpg        Steam and beans pouring from roasting machine    Pexels #31890552                Alejandro Aznar       
-grind.jpg           Ground coffee with coffee beans flat lay          Unsplash Y3AqmbmtLQI           Nathan Dumlao         
-pour.jpg            Cappuccino with intricate latte art               Pexels #27860686                FFC Aarman            
-cup.jpg             Heart-shaped latte art on table                   Unsplash XOhI_kW_TaM           Nathan Dumlao         
-barista.jpg         Cafe latte on table (barista-prepared)            Unsplash zEdCT0qrodE           Nathan Dumlao         
-cafe.jpg            Inviting breakfast spread with cappuccino         Pexels #20204675                Agustin Muñiz         
+FILE                 DESCRIPTION                                       SOURCE                          PHOTOGRAPHER
+---------------------------------------------------------------------------------------------------------------------
+hero.jpg             Steaming coffee in glass cup with roasted beans   Pexels #8555658                 Pranjall Kumar
+beans-green.jpg      Coffee bean lot / green beans                     Unsplash TD4DBagg2wE            Mike Kenneally
+roastery.jpg         Steam and beans pouring from roasting machine     Pexels #31890552                Alejandro Aznar
+grind.jpg            Ground coffee with coffee beans flat lay          Unsplash Y3AqmbmtLQI            Nathan Dumlao
+pour.jpg             Cappuccino with intricate latte art               Pexels #27860686                FFC Aarman
+cup.jpg              Heart-shaped latte art on table                   Unsplash XOhI_kW_TaM            Nathan Dumlao
 
-ALL IMAGES: Free to use under Pexels and Unsplash licenses (commercial + non-commercial use permitted)
+BARISTA PORTRAITS (added 2026-07-02 — replace non-portrait team photos)
+---------------------------------------------------------------------------------------------------------------------
+barista-anna.jpg     Woman smiling in a cafe (barista Anna)            Unsplash photo-1594744803329    Unsplash contributor
+barista-mikhail.jpg  Man barista at La Marzocco espresso machine       Pexels #2775827                 Marta Dzedyshko
+barista-lera.jpg     Woman barista in apron seated in cafe             Pexels #4350057                 Ketut Subiyanto
 
-DOWNLOAD DATES: June 27, 2026
-USAGE: Зерно specialty coffee brand website/marketing materials
-RESOLUTION: 1600px width (compressed for web)
+MENU — SINGLE-ORIGIN BEAN / CUP SHOTS (added 2026-07-02 — de-duplicate menu thumbs)
+---------------------------------------------------------------------------------------------------------------------
+bean-a.jpg           Close-up dark roasted coffee beans               Pexels #1695052                 (Pexels contributor)
+bean-b.jpg           Rustic cup with coffee beans                     Pexels #942797                  (Pexels contributor)
+bean-c.jpg           Roasted beans on brown backdrop                  Pexels #585750                  (Pexels contributor)
+bean-e.jpg           Hand over beans in roasting drum                 Pexels #4820817                 (Pexels contributor)
+bean-f.jpg           Two lattes with art on a wooden tray             Pexels #3020919                 (Pexels contributor)
+
+SECTION BACKGROUNDS / FALLBACKS (added 2026-07-02)
+---------------------------------------------------------------------------------------------------------------------
+sub-bg.jpg           Espresso pulling into two cups (dark, moody)     Pexels #324028                  (Pexels contributor)
+find-fallback.jpg    Warm cafe interior with counter and menu board   Pexels #1855214                 (Pexels contributor)
+
+REMOVED: cafe.jpg (breakfast spread, misused as a barista portrait); barista.jpg and pour.jpg no longer used in the team section; bean-d.jpg (unused download).
+
+ALL IMAGES: Free to use under Pexels and Unsplash licenses (commercial + non-commercial use permitted, no attribution required).
+
+DOWNLOAD DATES: June 27, 2026 (original set) / July 2, 2026 (baristas, menu beans, backgrounds)
+USAGE: Зерно specialty coffee brand website / marketing materials
+RESOLUTION: 600–1600px width (compressed for web)
 FORMAT: JPEG

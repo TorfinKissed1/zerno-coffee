@@ -37,21 +37,49 @@ export function initBeanPath() {
     });
   }
 
+  // While a programmatic scroll is in flight we hold `active` fixed, so the
+  // scroll handler's position-derived index can't fight the index we just set
+  // (e.g. when several trailing panels all clamp to the same max scroll).
+  let lockActive = false;
+  let lockTimer = 0;
+
   const scrollToPanel = (i) => {
     const idx = Math.max(0, Math.min(panels.length - 1, i));
     const el = panels[idx];
-    // center the panel within the track's viewport
-    const left = el.offsetLeft - (track.clientWidth - el.clientWidth) / 2;
+    // align the panel's start with the track's scroll-padding (matches
+    // scroll-snap-align:start in CSS), then clamp into the scrollable range.
+    const maxLeft = track.scrollWidth - track.clientWidth;
+    const raw = el.offsetLeft - track.clientLeft - padStart();
+    const left = Math.max(0, Math.min(maxLeft, raw));
+    // Update state immediately: the scroll event won't fire when the target
+    // position already equals the current one (e.g. first panels clamp to 0),
+    // which would otherwise freeze the arrows.
+    setActive(idx);
+    lockActive = true;
+    clearTimeout(lockTimer);
+    lockTimer = setTimeout(() => { lockActive = false; }, reduce ? 60 : 650);
     track.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' });
   };
 
-  /* ---- find the panel nearest the track centre ---- */
+  // left scroll-padding of the track (var(--pad-x)), so start-aligned panels
+  // sit at the same inset the CSS scroll-snap uses.
+  const padStart = () => {
+    const cs = getComputedStyle(track);
+    return parseFloat(cs.scrollPaddingLeft) || parseFloat(cs.paddingLeft) || 0;
+  };
+
+  /* ---- find the leftmost (start-aligned) panel ----
+     Matches scroll-snap-align:start and scrollToPanel's start alignment, so a
+     next/prev step always moves by exactly one panel. At the far end of the
+     track the scroll clamps, so we snap to the last panel explicitly. */
   const nearestIndex = () => {
-    const center = track.scrollLeft + track.clientWidth / 2;
+    const maxLeft = track.scrollWidth - track.clientWidth;
+    // within 2px of the end → last panel is the active one
+    if (track.scrollLeft >= maxLeft - 2) return panels.length - 1;
+    const anchor = track.scrollLeft + padStart();
     let best = 0, bestDist = Infinity;
     panels.forEach((p, i) => {
-      const pc = p.offsetLeft + p.clientWidth / 2;
-      const dist = Math.abs(pc - center);
+      const dist = Math.abs((p.offsetLeft - track.clientLeft) - anchor);
       if (dist < bestDist) { bestDist = dist; best = i; }
     });
     return best;
@@ -75,11 +103,15 @@ export function initBeanPath() {
     ticking = true;
     requestAnimationFrame(() => {
       ticking = false;
+      if (lockActive) return;          // programmatic scroll owns `active`
       const i = nearestIndex();
       if (i !== active) setActive(i);
     });
   }, { passive: true });
 
+  // Step from the current `active` index. scrollToPanel updates `active`
+  // synchronously (even when the target scroll position clamps to a no-op),
+  // so the arrows always advance by one panel instead of freezing.
   prevBtn?.addEventListener('click', () => scrollToPanel(active - 1));
   nextBtn?.addEventListener('click', () => scrollToPanel(active + 1));
 
